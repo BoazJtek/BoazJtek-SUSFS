@@ -48,7 +48,7 @@ on:
       brand_name:
         description: "Kernel Branding (empty = stock version string)"
         type: string
-        default: Wild
+        default: BoazJtek
       keep_kmi:
         description: "Keep stock KMI generation suffix in kernel version (fix #265)"
         type: boolean
@@ -379,11 +379,8 @@ jobs:
           # (it can only ever run with SUSFS off — enforced below).
           KOWSU_COMMIT="$(resolve_sha https://github.com/KOWX712/KernelSU.git refs/heads/master)"
           emit kowsu_commit "$KOWSU_COMMIT"
-          if [ "$SCHED_SUSFS" = "true" ]; then
-            NEXT_COMMIT="$(resolve_sha https://github.com/pershoot/KernelSU-Next.git refs/heads/dev-susfs)"
-          else
-            NEXT_COMMIT="$(resolve_sha https://github.com/KernelSU-Next/KernelSU-Next.git refs/heads/dev)"
-          fi
+          # Locked to KernelSU-Next v3.4.2 (build 33355)
+          NEXT_COMMIT="4c706b5938665866ebe16944a481a7b91e3396af"
 
           # The kernel reports 30000 + count(merge-base(KSU HEAD, upstream dev))
           # -- see .github/actions/root-setup. The manager has to be resolved at
