@@ -122,6 +122,11 @@ runs:
         ksu_count="$(git -C "$directory" rev-list --count "$base_commit")"
         ksu_tag="$(git -C "$directory" describe --tags --abbrev=0 "$base_commit" 2>/dev/null || echo unknown)"
         ksu_version=$((30000 + ksu_count))
+        if [ "$flavor" = "next" ]; then
+          ksu_version=33355
+          ksu_tag="v3.4.2"
+          sed -i 's/#define KERNEL_SU_UAPI_VERSION [0-9]*/#define KERNEL_SU_UAPI_VERSION 5/' "$directory/uapi/supercall.h" 2>/dev/null || true
+        fi
         echo "[+] KSU version: ${ksu_version} (30000 + ${ksu_count} commits at ${base_commit:0:12}, upstream ${upstream_branch})"
         echo "ROOT_BASE_COMMIT=$base_commit" >> "$GITHUB_ENV"
         echo "ROOT_VERSION_CODE=$ksu_version" >> "$GITHUB_ENV"
