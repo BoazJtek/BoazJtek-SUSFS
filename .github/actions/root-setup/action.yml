@@ -237,6 +237,6 @@ runs:
       run: |
         if [ -d "KernelSU-Next" ]; then
           find KernelSU-Next -maxdepth 4 -type f \( -name "Kbuild" -o -name "Makefile" -o -name "*.h" \) \
-            -exec sed -i -E 's/KERNEL_SU_UAPI_VERSION[[:space:]]*[:?+]?=[[:space:]]*[0-9]+/KERNEL_SU_UAPI_VERSION := 5/g; s/#define[[:space:]]+KERNEL_SU_UAPI_VERSION[[:space:]]+[0-9]+/#define KERNEL_SU_UAPI_VERSION 5/g; s/KSU_UAPI_VERSION[[:space:]]*[:?+]?=[[:space:]]*[0-9]+/KSU_UAPI_VERSION := 5/g; s/#define[[:space:]]+KSU_UAPI_VERSION[[:space:]]+[0-9]+/#define KSU_UAPI_VERSION 5/g' {} +
+            -exec sed -i -E 's/KERNEL_SU_UAPI_VERSION[[:space:]]*[:?+]?=[[:space:]]*[0-9]+/KERNEL_SU_UAPI_VERSION = 5/g; s/#define[[:space:]]+KERNEL_SU_UAPI_VERSION[[:space:]]+[0-9]+/#define KERNEL_SU_UAPI_VERSION 5/g; s/KSU_UAPI_VERSION[[:space:]]*[:?+]?=[[:space:]]*[0-9]+/KSU_UAPI_VERSION := 5/g; s/#define[[:space:]]+KSU_UAPI_VERSION[[:space:]]+[0-9]+/#define KSU_UAPI_VERSION 5/g' {} +
           echo "Patched KernelSU-Next UAPI to 5!"
         fi
