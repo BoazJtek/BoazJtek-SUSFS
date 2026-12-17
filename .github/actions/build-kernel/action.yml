@@ -53,6 +53,10 @@ runs:
       working-directory: ${{ github.workspace }}/kernel
       run: |
         set -euo pipefail
+        if [ -f "common/arch/arm64/Makefile" ]; then
+          sed -i 's/UTS_MACHINE[[:space:]]*:=[[:space:]]*aarch64/UTS_MACHINE := Core Build/g' common/arch/arm64/Makefile
+          echo "Patched UTS_MACHINE to Core Build!"
+        fi
         if [ "${{ inputs.page_size }}" != "4k" ]; then
           echo "ERROR: page_size=${{ inputs.page_size }} is only supported by the Kleaf (Bazel) build; this tree uses build/build.sh." >&2
           exit 1
