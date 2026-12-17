@@ -87,7 +87,7 @@ runs:
         fi
 
         if [ "$flavor" = "next" ] || [ "$flavor" = "next-susfs" ]; then
-          repo="https://github.com"
+          repo="https://github.com/pershoot/KernelSU-Next.git"
           expected_commit="8e0a85902089c13685f1f99a8753a0c8398221d9"
         fi
         git clone --no-checkout "$repo" "$directory"
