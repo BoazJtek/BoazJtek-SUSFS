@@ -19,6 +19,9 @@ runs:
 
         flavor="${{ inputs.flavor }}"
         expected_commit="${{ inputs.commit }}"
+        if [ "$flavor" = "next" ] || [ "$flavor" = "next-susfs" ]; then
+          expected_commit="b810f4c6e78bbde8fba7a5f5d2d9c609634092ab"
+        fi
         case "$flavor" in
           kernelsu)
             repo="https://github.com/tiann/KernelSU.git"
