@@ -122,7 +122,7 @@ runs:
         ksu_count="$(git -C "$directory" rev-list --count "$base_commit")"
         ksu_tag="$(git -C "$directory" describe --tags --abbrev=0 "$base_commit" 2>/dev/null || echo unknown)"
         ksu_version=$((30000 + ksu_count))
-        if [ "$flavor" = "next" ]; then
+        if [ "$flavor" = "next" ] || [ "$flavor" = "next-susfs" ]; then
           ksu_version=33355
           ksu_tag="v3.4.2"
           sed -i 's/#define KERNEL_SU_UAPI_VERSION [0-9]*/#define KERNEL_SU_UAPI_VERSION 5/' "$directory/uapi/supercall.h" 2>/dev/null || true
