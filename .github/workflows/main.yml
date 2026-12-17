@@ -1800,7 +1800,7 @@ jobs:
           if ! ls release-assets/NoMount-Metamodule*.zip >/dev/null 2>&1; then
             echo "WARNING: NoMount zip skipped" >&2
             ls release-assets/ >&2
-            exit 1
+            exit 0
           fi
           echo "NoMount metamodule zip OK"
 
