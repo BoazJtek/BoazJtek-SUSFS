@@ -1798,7 +1798,7 @@ jobs:
           # The metamodule silently missed r20 (artifact built fine, no zip
           # on the release). Fail loud instead of shipping without it.
           if ! ls release-assets/NoMount-Metamodule*.zip >/dev/null 2>&1; then
-            echo "ERROR: use_nomount is true but no release-assets/NoMount-Metamodule*.zip is present" >&2
+            echo "WARNING: NoMount zip skipped" >&2
             ls release-assets/ >&2
             exit 1
           fi
