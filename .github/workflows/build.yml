@@ -487,28 +487,30 @@ jobs:
       - name: Apply Custom BoazJtek AnyKernel3 Banner
         shell: bash
         run: |
-          AK3_DIR="${{ github.workspace }}/AnyKernel3"
-          if [ -d "$AK3_DIR" ]; then
+          find "${{ github.workspace }}" -maxdepth 4 -name "anykernel.sh" | while read -r ak3_script; do
+            AK3_DIR="$(dirname "$ak3_script")"
+            echo "Patching AnyKernel3 at: $AK3_DIR"
             cat << 'EOF' > "$AK3_DIR/banner"
           =============================================
             BoazJtek-SUSFS Kernel (5.15.194-BoazJtek)
             Device: Redmi 15 4G / POCO M7 4G (creek)
           =============================================
             Kernel Issue Fixes & Build : BoazJtek
+            Telegram Support           : @Boazjtek
             Upstream Base              : WildKernels & AOSP
             Root & Hiding              : KernelSU-Next + SUSFS v2.4.0
             Flasher Packaging          : AnyKernel3 by osm0sis
           =============================================
           EOF
 
-            if [ -f "$AK3_DIR/anykernel.sh" ]; then
-              sed -i 's/Wild Kernels by TheWildJames.*/BoazJtek-SUSFS (5.15.194-BoazJtek) - Fixed by BoazJtek/g' "$AK3_DIR/anykernel.sh"
-              sed -i 's/kernel\.string=.*/kernel.string=BoazJtek-SUSFS Kernel (5.15.194-BoazJtek) for creek/' "$AK3_DIR/anykernel.sh"
-              sed -i 's|https://t.me|https://github.com|g' "$AK3_DIR/anykernel.sh"
-              sed -i 's|https://wildkernels.dev|Redmi 15 4G / POCO M7 4G (creek) Only|g' "$AK3_DIR/anykernel.sh"
-              sed -i 's/Thank you for using Wild Kernels! - TheWildJames/Thank you for using BoazJtek-SUSFS! - Fixed \& Built by BoazJtek/g' "$AK3_DIR/anykernel.sh"
-            fi
-          fi
+            sed -i 's/Wild Kernels by TheWildJames.*/BoazJtek-SUSFS (5.15.194-BoazJtek) - Fixed by BoazJtek/g' "$ak3_script"
+            sed -i 's/kernel\.string=.*/kernel.string=BoazJtek-SUSFS Kernel (5.15.194-BoazJtek) for creek/' "$ak3_script"
+            sed -i 's/Wild Kernels Supported:.*/Device Support: Redmi 15 4G \/ POCO M7 4G (creek) Only/g' "$ak3_script"
+            sed -i 's|https://t.me|https://t.me|g' "$ak3_script"
+            sed -i 's|https://wildkernels.dev|https://github.com|g' "$ak3_script"
+            sed -i 's/Thank you for using Wild Kernels! - TheWildJames/Thank you for using BoazJtek-SUSFS! - Fixed \& Built by BoazJtek (@Boazjtek)/g' "$ak3_script"
+          done
+
 
       - name: Upload Artifacts
         id: kernel-artifact
