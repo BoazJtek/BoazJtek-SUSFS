@@ -484,6 +484,32 @@ jobs:
           nomount_commit: ${{ inputs.nomount_commit }}
           susfs_commit: ${{ inputs.susfs_commit }}
 
+      - name: Apply Custom BoazJtek AnyKernel3 Banner
+        shell: bash
+        run: |
+          AK3_DIR="${{ github.workspace }}/AnyKernel3"
+          if [ -d "$AK3_DIR" ]; then
+            cat << 'EOF' > "$AK3_DIR/banner"
+          =============================================
+            BoazJtek-SUSFS Kernel (5.15.194-BoazJtek)
+            Device: Redmi 15 4G / POCO M7 4G (creek)
+          =============================================
+            Kernel Issue Fixes & Build : BoazJtek
+            Upstream Base              : WildKernels & AOSP
+            Root & Hiding              : KernelSU-Next + SUSFS v2.4.0
+            Flasher Packaging          : AnyKernel3 by osm0sis
+          =============================================
+          EOF
+
+            if [ -f "$AK3_DIR/anykernel.sh" ]; then
+              sed -i 's/Wild Kernels by TheWildJames.*/BoazJtek-SUSFS (5.15.194-BoazJtek) - Fixed by BoazJtek/g' "$AK3_DIR/anykernel.sh"
+              sed -i 's/kernel\.string=.*/kernel.string=BoazJtek-SUSFS Kernel (5.15.194-BoazJtek) for creek/' "$AK3_DIR/anykernel.sh"
+              sed -i 's|https://t.me|https://github.com|g' "$AK3_DIR/anykernel.sh"
+              sed -i 's|https://wildkernels.dev|Redmi 15 4G / POCO M7 4G (creek) Only|g' "$AK3_DIR/anykernel.sh"
+              sed -i 's/Thank you for using Wild Kernels! - TheWildJames/Thank you for using BoazJtek-SUSFS! - Fixed \& Built by BoazJtek/g' "$AK3_DIR/anykernel.sh"
+            fi
+          fi
+
       - name: Upload Artifacts
         id: kernel-artifact
         uses: actions/upload-artifact@v7
@@ -493,26 +519,3 @@ jobs:
           if-no-files-found: ignore
           compression-level: 9
 
-      - name: Write Build-verified only artifact metadata
-        if: success() && inputs.root_flavor != '' && inputs.root_flavor != 'none'
-        uses: ./.github/actions/build-metadata
-        with:
-          summary_base: ${{ steps.build-summary.outputs.summary_base }}
-          file_name: ${{ steps.extract.outputs.file_name }}
-          feature_set: ${{ inputs.feature_set }}
-          nomount_commit: ${{ inputs.nomount_commit }}
-          android_version: ${{ inputs.android_version }}
-          kernel_version: ${{ inputs.kernel_version }}
-          os_patch_level: ${{ inputs.os_patch_level }}
-          page_size: ${{ inputs.page_size }}
-
-      - name: Upload Build Summary + Metadata
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ steps.extract.outputs.file_name }}-BuildInfo
-          path: |
-            /tmp/build-summary-${{ steps.build-summary.outputs.summary_base }}.md
-            ${{ github.workspace }}/built.config
-            ${{ github.workspace }}/build-reports/**
-          if-no-files-found: warn
-          compression-level: 9
