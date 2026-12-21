@@ -64,6 +64,10 @@ runs:
           [ "$(git -C "${{ github.workspace }}/AnyKernel3" rev-parse HEAD)" = "${{ inputs.anykernel3_commit }}" ] || { echo "AnyKernel3 pin mismatch" >&2; exit 1; }
         fi
 
+        # Apply BoazJtek custom AnyKernel3 installer.
+        cp "${{ github.workspace }}/.github/anykernel3/anykernel.sh" \
+           "${{ github.workspace }}/AnyKernel3/anykernel.sh"
+
     # NOTE: the old 'Install build deps for BTF generation (android12-5.10)'
     # step (apt-get dwarves + libelf-dev) was removed. It was a leftover
     # duplicate: the btf action installs its own build deps and builds
