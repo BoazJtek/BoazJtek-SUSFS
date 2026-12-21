@@ -2038,11 +2038,15 @@ jobs:
             BoazJtek-SUSFS Kernel (5.15.194-BoazJtek)
             Device: Redmi 15 4G / POCO M7 4G (creek)
           =============================================
-            Kernel Issue Fixes & Build : BoazJtek
-            Telegram Support           : @Boazjtek
-            Upstream Base              : WildKernels & AOSP
-            Root & Hiding              : KernelSU-Next + SUSFS v2.4.0
-            Flasher Packaging          : AnyKernel3 by osm0sis
+            Fixed & Built by : BoazJtek (@Boazjtek)
+          ---------------------------------------------
+            Sources & Credits:
+            - Google AOSP (android13-5.15)
+            - WildKernels (TheWildJames)
+            - KernelSU-Next (tiann, rifsxd, pershoot)
+            - SUSFS v2.4.0 (simonpunk, sidex15)
+            - NoMount, BBG, DroidSpaces (maxsteeel, vc-teahouse, ravindu644)
+            - AnyKernel3 (osm0sis)
           =============================================
           EOF
 
@@ -2050,9 +2054,9 @@ jobs:
               sed -i 's/Wild Kernels by TheWildJames.*/BoazJtek-SUSFS (5.15.194-BoazJtek) - Fixed by BoazJtek/g' "$dir/anykernel.sh"
               sed -i 's/kernel\.string=.*/kernel.string=BoazJtek-SUSFS Kernel (5.15.194-BoazJtek) for creek/' "$dir/anykernel.sh"
               sed -i 's/Wild Kernels Supported:.*/Device Support: Redmi 15 4G \/ POCO M7 4G (creek) Only/g' "$dir/anykernel.sh"
-              sed -i 's|https://t.me|https://t.me|g' "$dir/anykernel.sh"
-              sed -i 's|https://wildkernels.dev|https://github.com|g' "$dir/anykernel.sh"
-              sed -i 's/Thank you for using Wild Kernels! - TheWildJames/Thank you for using BoazJtek-SUSFS! - Fixed \& Built by BoazJtek (@Boazjtek)/g' "$dir/anykernel.sh"
+              sed -i 's|.*t.me/WildKernelsTG.*|ui_print "Maintainer: BoazJtek (@Boazjtek)";|g' "$dir/anykernel.sh"
+              sed -i 's|.*wildkernels.dev.*|ui_print "Sources: Google AOSP, WildKernels, KernelSU-Next, SUSFS, AnyKernel3";|g' "$dir/anykernel.sh"
+              sed -i 's/Thank you for using Wild Kernels! - TheWildJames/Thank you for using BoazJtek-SUSFS! - Fixed \& Built by BoazJtek/g' "$dir/anykernel.sh"
             fi
           done
 
