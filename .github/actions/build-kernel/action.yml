@@ -107,6 +107,7 @@ runs:
           "${PAGE_SIZE_FLAGS[@]}" \
           --defconfig_fragment=//common:wild_defconfig.fragment \
           //common:kernel_aarch64
+
     - name: 'Verify Page Size in Generated .config'
       shell: bash
       working-directory: ${{ github.workspace }}/kernel
@@ -190,15 +191,30 @@ runs:
       working-directory: ${{ github.workspace }}/kernel
       run: |
         set -euo pipefail
+        AK3_DIR="${{ github.workspace }}/AnyKernel3"
+
         if [ -f "bazel-bin/common/kernel_aarch64/Image" ]; then
           echo "Found Image at bazel-bin/common/kernel_aarch64/Image"
-          cp "bazel-bin/common/kernel_aarch64/Image" "${{ github.workspace }}/AnyKernel3/Image"
-          exit 0
-        fi
-        if [ -f "/home/runner/out/dist/Image" ]; then
+          cp "bazel-bin/common/kernel_aarch64/Image" "$AK3_DIR/Image"
+        elif [ -f "/home/runner/out/dist/Image" ]; then
           echo "Found Image at /home/runner/out/dist/Image"
-          cp "/home/runner/out/dist/Image" "${{ github.workspace }}/AnyKernel3/Image"
-          exit 0
+          cp "/home/runner/out/dist/Image" "$AK3_DIR/Image"
+        else
+          exit 1
         fi
 
-        exit 1
+        if [ -f "$AK3_DIR/anykernel.sh" ]; then
+          sed -i 's/^kernel.string=.*/kernel.string=BoazJtek-SUSFS (5.15.194-BoazJtek) - Fixed by BoazJtek/' "$AK3_DIR/anykernel.sh"
+        fi
+
+        cat << 'EOF' > "$AK3_DIR/banner"
+        =============================================
+          BoazJtek-SUSFS Kernel (5.15.194-BoazJtek)
+          Device: Redmi 15 4G / POCO M7 4G (creek)
+        =============================================
+          Kernel Issue Fixes & Build : BoazJtek
+          Upstream Base              : WildKernels & AOSP
+          Root & Hiding              : KernelSU-Next + SUSFS v2.4.0
+          Flasher Packaging          : AnyKernel3 by osm0sis
+        =============================================
+        EOF
