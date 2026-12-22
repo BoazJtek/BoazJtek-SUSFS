@@ -2035,14 +2035,16 @@ jobs:
           for dir in release-assets/*-AnyKernel3; do
             cat << 'EOF' > "$dir/banner"
           =============================================
-            BoazJtek-SUSFS Kernel (5.15.194-BoazJtek)
+            BoazJtek Custom Kernel
+            Version: 5.15.194-BoazJtek
             Device: Redmi 15 4G / POCO M7 4G (creek)
           =============================================
-            Fixed & Built by : BoazJtek (@Boazjtek)
+            Maintainer: BoazJtek
+            Telegram: @boazjtek
           ---------------------------------------------
-            Sources & Credits:
-            - Google AOSP (android13-5.15)
+            Original Wild Kernels support and credits:
             - WildKernels (TheWildJames)
+            - Google AOSP (android13-5.15)
             - KernelSU-Next (tiann, rifsxd, pershoot)
             - SUSFS v2.4.0 (simonpunk, sidex15)
             - NoMount, BBG, DroidSpaces (maxsteeel, vc-teahouse, ravindu644)
@@ -2051,12 +2053,25 @@ jobs:
           EOF
 
             if [ -f "$dir/anykernel.sh" ]; then
-              sed -i 's/Wild Kernels by TheWildJames.*/BoazJtek-SUSFS (5.15.194-BoazJtek) - Fixed by BoazJtek/g' "$dir/anykernel.sh"
-              sed -i 's/kernel\.string=.*/kernel.string=BoazJtek-SUSFS Kernel (5.15.194-BoazJtek) for creek/' "$dir/anykernel.sh"
-              sed -i 's/Wild Kernels Supported:.*/Device Support: Redmi 15 4G \/ POCO M7 4G (creek) Only/g' "$dir/anykernel.sh"
-              sed -i 's|.*t.me/WildKernelsTG.*|ui_print "Maintainer: BoazJtek (@Boazjtek)";|g' "$dir/anykernel.sh"
-              sed -i 's|.*wildkernels.dev.*|ui_print "Sources: Google AOSP, WildKernels, KernelSU-Next, SUSFS, AnyKernel3";|g' "$dir/anykernel.sh"
-              sed -i 's/Thank you for using Wild Kernels! - TheWildJames/Thank you for using BoazJtek-SUSFS! - Fixed \& Built by BoazJtek/g' "$dir/anykernel.sh"
+              # Keep the original Wild Kernels support message, links, and
+              # TheWildJames developer credit intact.
+              sed -i 's/kernel\.string=.*/kernel.string=BoazJtek Custom Kernel (5.15.194-BoazJtek)/' "$dir/anykernel.sh"
+
+              # Add BoazJtek details immediately after the original credit.
+              if ! grep -qF 'ui_print "Version: 5.15.194-BoazJtek"' "$dir/anykernel.sh"; then
+                sed -i '/Wild Kernels by TheWildJames/a\
+          ui_print "Version: 5.15.194-BoazJtek";\
+          ui_print "Telegram: @boazjtek";' "$dir/anykernel.sh"
+              fi
+
+              # Remove the known device-tree placeholder if present.
+              sed -i '/YOUR_DEVICE_TREE_LINK/d' "$dir/anykernel.sh"
+
+              # Rename the first Kernel Information heading to BoazJtek Custom Kernel;
+              # remove any duplicate headings.
+              awk 'BEGIN { seen=0 } tolower($0) ~ /kernel information/ { if (seen++) next; print "ui_print \"BoazJtek Custom Kernel\";"; next } { print }' \
+                "$dir/anykernel.sh" > "$dir/anykernel.sh.tmp"
+              mv "$dir/anykernel.sh.tmp" "$dir/anykernel.sh"
             fi
           done
 
